@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+output/
+*.xlsx
+!examples/*.xlsx
+.cache/
+.pytest_cache/
