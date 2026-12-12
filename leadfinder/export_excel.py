@@ -17,7 +17,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from .dedupe import name_key
 from .models import Lead, domain_of
 
-NAVY = "1F2A44"
+INK = "111111"  # The Buildstruct ink
+ACCENT_TINT = "FFF1EA"
 STATUS_OPTIONS = "New,Contacted,Replied,Meeting booked,Proposal sent,Won,Lost,Do not contact"
 
 LEAD_COLUMNS = [
@@ -47,8 +48,8 @@ def _row(lead: Lead) -> list:
 def _header(ws, columns) -> None:
     for i, (name, width) in enumerate(columns, 1):
         c = ws.cell(row=1, column=i, value=name)
-        c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor=NAVY)
+        c.font = Font(name="Arial", bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor=INK)
         c.alignment = Alignment(vertical="center", wrap_text=True)
         ws.column_dimensions[get_column_letter(i)].width = width
     ws.row_dimensions[1].height = 30
@@ -79,7 +80,7 @@ def write_excel(leads: list[Lead], path: str | Path, search_info: dict | None = 
     last = max(2, len(leads) + 1)
     ws.auto_filter.ref = f"A1:{get_column_letter(len(LEAD_COLUMNS))}{last}"
     fit_col = get_column_letter(names.index("Fit") + 1)
-    for word, color in (("Hot", "C6EFCE"), ("Warm", "FFEB9C"), ("Cold", "EDEDED")):
+    for word, color in (("Hot", ACCENT_TINT), ("Warm", "F5F5F7"), ("Cold", "FFFFFF")):
         ws.conditional_formatting.add(f"{fit_col}2:{fit_col}{last}",
                                       CellIsRule(operator="equal", formula=[f'"{word}"'],
                                                  fill=PatternFill("solid", fgColor=color)))

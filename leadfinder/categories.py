@@ -1,4 +1,4 @@
-"""Target categories, tuned to BuildStruct's exportable services:
+"""Target categories, tuned to The Buildstruct's exportable services:
 architectural and structural design, 2D/3D drawings, working drawings,
 BOQ / cost estimation, quantity surveying and drawing review."""
 
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 class Category:
     key: str
     label: str
-    weight: int  # how well this kind of company fits BuildStruct (0-30)
+    weight: int  # how well this kind of company fits The Buildstruct (0-30)
     google_queries: tuple[str, ...]
     osm_tags: tuple[tuple[str, str], ...]  # (key, value); value "" means any
     osm_name_regex: str = ""  # used with generic office=company tags

@@ -1,7 +1,7 @@
 # LeadFinder: overseas construction client finder
 
 Finds construction-industry companies anywhere in the world, collects the business
-contact details they publish, scores how well each one fits BuildStruct's services, and
+contact details they publish, scores how well each one fits The Buildstruct's services, and
 exports everything to a ready-to-work Excel sheet.
 
 Built for **The Buildstruct**'s exportable services: architectural and structural design,
@@ -54,12 +54,19 @@ On Windows you can double-click **`run_app.bat`** instead. It sets everything up
 ## Use it: web app
 
 ```bash
-streamlit run app.py
+python app.py
 ```
 
-The app opens in your browser. Type locations (one per line), pick who to look for, and
-press **Find leads**. Then press **Download Excel**. Upload earlier Excel files in the
-sidebar to skip companies you already have.
+The app opens in your browser at `http://127.0.0.1:8765` and runs only on your computer.
+It is styled in The Buildstruct design system: grey and white cards, Geist type and one
+orange accent.
+
+1. Type a city or country and press Enter. It drops a pin on the **3D globe** (a white
+   card-model desk globe you can drag to turn).
+2. Pick who to look for, and open **Options** for limits, API keys, or earlier sheets to skip.
+3. Press **Find leads**. When it's done, each place on the globe becomes a small stacked
+   tower, one floor per batch of leads, and the results table fills in.
+4. Press **Download Excel**.
 
 ## Use it: command line
 
@@ -100,6 +107,8 @@ their own websites or in public business listings. On purpose, it does **not**:
 * **Log into Gmail or any account**, get past logins, or collect private personal data.
 * Ignore `robots.txt` or hammer websites. Requests are throttled per site.
 
+Third-party files in `web/assets`: Three.js (MIT), world-atlas land outlines (ISC, from Natural Earth, public domain), Geist fonts (SIL OFL).
+
 **Before emailing:** outreach laws apply wherever the recipient is.
 
 * **UK / EU (GDPR, PECR):** business-to-business email is allowed under "legitimate interest"
@@ -116,9 +125,11 @@ Send individual, relevant messages, not bulk blasts. Mark anyone who opts out as
 ## Project layout
 
 ```
-app.py                     Streamlit web app
+app.py                     Starts the web app (python app.py)
+web/                       The page: HTML, CSS, Three.js globe, Geist fonts, brand mark
 leadfinder/
   cli.py, pipeline.py      Command line and the search pipeline
+  server.py                Local JSON API behind the web page
   categories.py            Target categories, OSM tags, Google queries, fit keywords
   geocode.py               Place name -> coordinates/area (Nominatim)
   sources/osm.py           OpenStreetMap / Overpass search

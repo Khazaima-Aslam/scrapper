@@ -1,4 +1,4 @@
-"""Score each lead 0-100 for how good a prospect it is for BuildStruct's
+"""Score each lead 0-100 for how good a prospect it is for The Buildstruct's
 overseas design, drafting and estimation services."""
 
 from __future__ import annotations

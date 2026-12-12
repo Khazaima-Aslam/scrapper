@@ -8,4 +8,4 @@ if not exist .venv (
 ) else (
   call .venv\Scripts\activate
 )
-streamlit run app.py
+python app.py
